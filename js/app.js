@@ -260,9 +260,12 @@ function renderFooterInfo() {
   }
 
   const socialsEl = document.getElementById('footer-socials');
-  if (socialsEl && cfg?.redes_sociales) {
-    const r = cfg.redes_sociales;
+  if (socialsEl) {
+    const rawWa = String(cfg?.tienda?.whatsapp || '51989634384').replace(/\D/g, '');
+    const displayWa = cfg?.tienda?.whatsapp_display || '+51 989 634 384';
+    const r = cfg?.redes_sociales || {};
     const links = [
+      { label: `WhatsApp Pedidos: ${displayWa}`, url: `https://wa.me/${rawWa}` },
       { label: 'Instagram INARA', url: r.instagram },
       { label: 'TikTok INARA', url: r.tiktok },
       { label: 'Facebook INARA', url: r.facebook }
