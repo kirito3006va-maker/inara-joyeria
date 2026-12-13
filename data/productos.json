@@ -1,0 +1,113 @@
+{
+  "productos": [
+    {
+      "id": "inara-set-aurora-01",
+      "nombre": "Set Aurora Perlas & Baño de Oro 18k",
+      "categoria": "Sets y Boxes",
+      "precio_regular": 145.0,
+      "precio_oferta": 119.0,
+      "imagenes": [
+        "assets/img/products/inara-set-aurora.jpg"
+      ],
+      "tallas": ["Única"],
+      "colores": [
+        { "nombre": "Oro 18k & Perla", "hex": "#D4AF37" },
+        { "nombre": "Oro Rosa & Perla", "hex": "#DDA69E" }
+      ],
+      "descripcion": "Set boutique completo de collar con perla natural cultivada, aretes colgantes y pulsera delicada en acero quirúrgico con baño de oro 18k hipoalergénico. Incluye caja de terciopelo.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "inara-box-mariposa-02",
+      "nombre": "Box Regalo Mariposa Cristales Fucsia",
+      "categoria": "Sets y Boxes",
+      "precio_regular": 165.0,
+      "precio_oferta": 139.0,
+      "imagenes": [
+        "assets/img/products/inara-box-mariposa.jpg"
+      ],
+      "tallas": ["Única"],
+      "colores": [
+        { "nombre": "Oro & Fucsia", "hex": "#B9438B" },
+        { "nombre": "Oro & Cristal", "hex": "#E7DFD5" }
+      ],
+      "descripcion": "Nuestro box insignia para regalar: dije de mariposa finamente engastado con cristales fucsia y aretes a juego en baño de oro 18k libre de níquel.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "inara-collar-corazon-03",
+      "nombre": "Collar Relicario Corazón Minimalista",
+      "categoria": "Collares",
+      "precio_regular": 85.0,
+      "precio_oferta": 69.0,
+      "imagenes": [
+        "assets/img/products/inara-collar-corazon.jpg"
+      ],
+      "tallas": ["40 cm", "45 cm"],
+      "colores": [
+        { "nombre": "Oro 18k", "hex": "#D4AF37" },
+        { "nombre": "Plata 925", "hex": "#D0D4D8" }
+      ],
+      "descripcion": "Cadena fina tipo veneciana resistente al agua con dije de corazón pulido a espejo. Ideal para usar sola o en layering.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "inara-aretes-argollas-04",
+      "nombre": "Aretes Argollas Pavé Zirconias",
+      "categoria": "Aretes",
+      "precio_regular": 68.0,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/inara-aretes-argollas.jpg"
+      ],
+      "tallas": ["Única"],
+      "colores": [
+        { "nombre": "Oro 18k", "hex": "#D4AF37" },
+        { "nombre": "Plata 925", "hex": "#CFD3D7" }
+      ],
+      "descripcion": "Argollas huggie livianas con broche click seguro y micro-zirconias brillantes grado AAA que aportan luz instantánea al rostro.",
+      "en_stock": true,
+      "destacado": false
+    },
+    {
+      "id": "inara-pulsera-tenis-05",
+      "nombre": "Pulsera Tenis Cristales Magenta & Oro",
+      "categoria": "Pulseras",
+      "precio_regular": 79.0,
+      "precio_oferta": 64.0,
+      "imagenes": [
+        "assets/img/products/inara-pulsera-tenis.jpg"
+      ],
+      "tallas": ["16 cm", "18 cm"],
+      "colores": [
+        { "nombre": "Oro & Magenta", "hex": "#B9438B" },
+        { "nombre": "Plata & Cristal", "hex": "#D8DCE0" }
+      ],
+      "descripcion": "Pulsera tenis articulada con cristales talla diamante alternando destellos cristal y magenta suave. Cierre doble de seguridad.",
+      "en_stock": true,
+      "destacado": false
+    },
+    {
+      "id": "inara-anillo-solitario-06",
+      "nombre": "Anillo Ajustable Solitario Brillante",
+      "categoria": "Anillos",
+      "precio_regular": 65.0,
+      "precio_oferta": 52.0,
+      "imagenes": [
+        "assets/img/products/inara-anillo-solitario.jpg"
+      ],
+      "tallas": ["Talla 6", "Talla 7", "Talla 8"],
+      "colores": [
+        { "nombre": "Oro 18k", "hex": "#D4AF37" },
+        { "nombre": "Plata 925", "hex": "#D0D4D8" },
+        { "nombre": "Oro Rosa", "hex": "#DFACA4" }
+      ],
+      "descripcion": "Anillo delicado con zirconia ovalada central y banda ajustable adaptable con baño protector anti-desgaste.",
+      "en_stock": true,
+      "destacado": true
+    }
+  ]
+}

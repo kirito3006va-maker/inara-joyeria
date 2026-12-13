@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INARA — Joyería y Accesorios | Sets, Collares y Regalos Perú</title>
+  <meta
+    name="description"
+    content="INARA Joyería y Accesorios: sets de regalo, collares, aretes, pulseras y anillos con baño de oro 18k y plata 925. Incluye empaque de regalo y tarjeta dedicatoria."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            inaraBg: '#FDF9F6',
+            inaraCream: '#F7F1E8',
+            inaraSoft: '#F5E9F0',
+            inaraBrown: '#5E433A',
+            inaraMagenta: '#B9438B',
+            inaraGold: '#B58A4A'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Widget de Netlify Identity para capturar enlaces de invitación (#invite_token) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-[#F5E9F0] selection:text-[#5E433A]">
+
+  <!-- ======================================================================
+       1. BARRA SUPERIOR DE ANUNCIOS (TICKER)
+       ====================================================================== -->
+  <div id="ticker-bar" class="ticker-bar overflow-hidden py-2 text-xs sm:text-[13px] font-medium tracking-wide">
+    <div id="ticker-track" class="ticker-track">
+      <span class="mx-6 whitespace-nowrap">INARA Joyería y Accesorios · Baño de oro 18k y plata 925</span>
+      <span class="mx-6 whitespace-nowrap">Todas tus piezas incluyen cajita y tarjeta dedicatoria gratis</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. HEADER BOUTIQUE INARA
+       ====================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 bg-theme-header/95 backdrop-blur-md border-b border-theme shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 py-2.5 sm:py-3">
+
+        <!-- Logo oficial INARA -->
+        <a
+          href="#hero-section"
+          class="logo-frame-inara relative flex items-center justify-center w-[132px] sm:w-[158px] h-11 sm:h-12 rounded-xl overflow-hidden px-2 border border-[#B9438B]/20 shrink-0"
+          aria-label="INARA Joyería y Accesorios - Inicio"
+        >
+          <img
+            src="assets/img/logo-inara.jpeg"
+            alt="INARA Joyería y Accesorios"
+            class="logo-img-inara w-full h-full object-contain select-none"
+          />
+        </a>
+
+        <!-- Navegación rápida en escritorio -->
+        <nav aria-label="Categorías principales" class="hidden lg:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider text-theme-primary">
+          <button type="button" data-nav-cat="Todo" class="hover:text-[#B9438B] transition">Todo</button>
+          <button type="button" data-nav-cat="Sets y Boxes" class="hover:text-[#B9438B] transition">Sets y Boxes</button>
+          <button type="button" data-nav-cat="Collares" class="hover:text-[#B9438B] transition">Collares</button>
+          <button type="button" data-nav-cat="Anillos" class="hover:text-[#B9438B] transition">Anillos</button>
+          <a href="#regalos-cuidado" class="hover:text-[#B9438B] transition">Regalos &amp; Cuidado</a>
+        </nav>
+
+        <!-- Buscador desktop + Bolsa -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:block relative w-56 lg:w-64">
+            <input
+              id="search-input-desktop"
+              type="search"
+              placeholder="Buscar sets, collares, anillos..."
+              aria-label="Buscar joyas"
+              class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-full bg-[#FDF9F6] border border-theme text-theme-primary placeholder:text-theme-muted/70 focus:outline-none focus:ring-2 focus:ring-[#B9438B]"
+            />
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-theme-muted pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
+            </svg>
+          </div>
+
+          <button
+            id="cart-open-btn"
+            type="button"
+            aria-label="Abrir bolsa de joyas"
+            class="btn-brand flex items-center gap-2 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold shadow-sm"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z" />
+            </svg>
+            <span class="hidden sm:inline">Bolsa</span>
+            <span id="cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-white text-[#B9438B]">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Buscador móvil -->
+      <div class="md:hidden pb-2.5">
+        <div class="relative">
+          <input
+            id="search-input-mobile"
+            type="search"
+            placeholder="Buscar sets de regalo, collares, aretes..."
+            aria-label="Buscar joyas en móvil"
+            class="w-full pl-9 pr-3 py-2 text-xs rounded-full bg-[#FDF9F6] border border-theme text-theme-primary placeholder:text-theme-muted/70 focus:outline-none focus:ring-2 focus:ring-[#B9438B]"
+          />
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-theme-muted pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       3. CONTENIDO PRINCIPAL
+       ====================================================================== -->
+  <main class="flex-1">
+
+    <!-- HERO BOUTIQUE INARA -->
+    <section id="hero-section" class="relative overflow-hidden bg-theme-primary pt-6 pb-8 sm:pt-10 sm:pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+
+          <div class="lg:col-span-6 space-y-4 sm:space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase border border-[#B58A4A]/40 bg-white/90 text-[#B9438B]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#B58A4A]"></span>
+              <span id="hero-eyebrow">BOUTIQUE DE JOYAS · BRILLO &amp; REGALOS</span>
+            </div>
+
+            <h1 id="hero-title" class="brand-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.14] text-theme-primary">
+              Detalles eternos pensados para brillar
+            </h1>
+
+            <p id="hero-subtitle" class="text-sm sm:text-base text-theme-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Sets exclusivos, baños de oro 18k y plata 925 con empaque listo para regalar y tarjeta dedicatoria sin costo adicional.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+              <a
+                href="#catalogo"
+                id="hero-cta"
+                class="btn-brand inline-flex items-center gap-2 px-7 py-3 text-sm font-semibold shadow-md"
+              >
+                <span id="hero-cta-text">Descubrir Joyas y Sets</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <span id="hero-promo-pill" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-[#F5E9F0] text-[#5E433A] border border-[#B58A4A]/25">
+                🎁 Incluye cajita &amp; dedicatoria
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2 text-xs">
+              <button type="button" data-quick-cat="Sets y Boxes" class="px-4 py-1.5 rounded-full bg-white border border-theme text-theme-primary font-semibold hover:bg-[#F5E9F0] transition">Sets y Boxes</button>
+              <button type="button" data-quick-cat="Collares" class="px-4 py-1.5 rounded-full bg-white border border-theme text-theme-primary font-semibold hover:bg-[#F5E9F0] transition">Collares</button>
+              <button type="button" data-quick-cat="Anillos" class="px-4 py-1.5 rounded-full bg-white border border-theme text-theme-primary font-semibold hover:bg-[#F5E9F0] transition">Anillos</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-lg mx-auto lg:max-w-none">
+              <div class="relative rounded-3xl overflow-hidden bg-white p-2 shadow-md border border-[#B58A4A]/25">
+                <img
+                  src="assets/img/products/inara-set-aurora.jpg"
+                  alt="Set Aurora Perlas y Baño de Oro INARA"
+                  class="w-full h-52 sm:h-72 object-cover rounded-2xl"
+                />
+                <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#5E433A] shadow-sm">
+                  Baño de Oro 18k
+                </span>
+              </div>
+              <div class="relative rounded-3xl overflow-hidden bg-white p-2 shadow-md border border-[#B58A4A]/25 mt-5 sm:mt-8">
+                <img
+                  src="assets/img/products/inara-box-mariposa.jpg"
+                  alt="Box Regalo Mariposa INARA"
+                  class="w-full h-52 sm:h-72 object-cover rounded-2xl"
+                />
+                <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold bg-[#B9438B] text-white shadow-sm">
+                  Listo para Regalar
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR ONDULADO SUPERIOR -->
+    <div class="wave-divider bg-theme-primary" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#F5E9F0" d="M0,32 C240,72 480,0 720,34 C960,68 1200,12 1440,36 L1440,72 L0,72 Z"></path>
+      </svg>
+    </div>
+
+    <!-- FRANJA DE PROPUESTA DE VALOR BOUTIQUE -->
+    <section class="bg-theme-alt py-5 sm:py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 text-center sm:text-left">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
+            <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">✨</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Acabado Fino</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Acero quirúrgico, baño de oro 18k y plata 925.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
+            <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">🎁</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Empaque Especial</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Cajita boutique y tarjeta dedicatoria gratis.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
+            <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">🚚</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Envío Protegido</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Lima y todo el Perú vía Shalom / Olva Courier.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
+            <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">💌</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Regalo Personalizado</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Añade tu mensaje en el detalle de cada pieza.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR ONDULADO INFERIOR -->
+    <div class="wave-divider bg-theme-primary" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#F5E9F0" d="M0,36 C280,4 560,68 880,28 C1120,-2 1300,48 1440,26 L1440,0 L0,0 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         4. CATÁLOGO BOUTIQUE INARA
+         ====================================================================== -->
+    <section id="catalogo" class="py-8 sm:py-12 bg-theme-primary">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B9438B]">
+              BOUTIQUE INARA
+            </span>
+            <h2 class="brand-heading text-2xl sm:text-3xl font-bold text-theme-primary mt-0.5">
+              Joyería, Sets &amp; Regalos
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <span id="catalog-count" class="text-xs sm:text-sm text-theme-muted font-medium">
+              6 piezas
+            </span>
+            <select
+              id="sort-select"
+              aria-label="Ordenar joyas"
+              class="text-xs sm:text-sm bg-white border border-theme rounded-full px-3.5 py-1.5 text-theme-primary focus:outline-none focus:ring-2 focus:ring-[#B9438B]"
+            >
+              <option value="featured">Destacados</option>
+              <option value="offers">En oferta primero</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filtros de Categoría -->
+        <div
+          id="category-filters"
+          role="tablist"
+          aria-label="Categorías de joyería"
+          class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"
+        ></div>
+
+        <!-- Filtro de Medida / Talla -->
+        <div id="size-filter-bar" class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-6 text-xs">
+          <span class="font-semibold text-theme-muted mr-1">Medida / Talla:</span>
+          <div id="size-filters" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Banner de búsqueda activa -->
+        <div id="search-feedback" class="hidden mb-5 p-3.5 rounded-2xl bg-white border border-theme flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <span id="search-feedback-text" class="text-theme-primary font-medium"></span>
+          <button id="clear-search-btn" type="button" class="underline font-semibold text-[#B9438B]">Limpiar búsqueda</button>
+        </div>
+
+        <!-- Cuadrícula de Joyas -->
+        <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6"></div>
+
+        <!-- Estado vacío -->
+        <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-theme mt-4">
+          <p class="brand-heading text-xl font-semibold text-theme-primary mb-2">
+            No encontramos piezas con ese filtro
+          </p>
+          <p class="text-sm text-theme-muted mb-5">
+            Prueba quitando los filtros para explorar toda nuestra colección.
+          </p>
+          <button id="reset-filters-btn" type="button" class="btn-brand px-7 py-2.5 text-sm font-semibold">
+            Ver toda la colección
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR ONDULADO HACIA SECCIÓN REGALOS -->
+    <div class="wave-divider bg-theme-primary" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#F5E9F0" d="M0,32 C320,68 640,0 960,36 C1200,62 1350,18 1440,30 L1440,72 L0,72 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         5. EXPERIENCIA DE REGALO Y CUIDADO INARA
+         ====================================================================== -->
+    <section id="regalos-cuidado" class="bg-theme-alt py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-7">
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B9438B]">EXPERIENCIA BOUTIQUE</span>
+          <h2 class="brand-heading text-2xl sm:text-3xl font-bold text-theme-primary mt-1">
+            Pensado para Regalar y Durar Contigo
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white/95 rounded-3xl p-6 border border-[#B58A4A]/25 shadow-sm text-center space-y-2">
+            <span class="text-3xl" aria-hidden="true">🎀</span>
+            <h3 class="brand-heading text-lg font-bold text-theme-primary">Empaque Boutique Gratis</h3>
+            <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+              Cada joya o set llega protegido en su cajita especial, listo para entregar sin preocuparte por envoltorios.
+            </p>
+          </div>
+          <div class="bg-white/95 rounded-3xl p-6 border border-[#B58A4A]/25 shadow-sm text-center space-y-2">
+            <span class="text-3xl" aria-hidden="true">💌</span>
+            <h3 class="brand-heading text-lg font-bold text-theme-primary">Tarjeta con Dedicatoria</h3>
+            <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+              En el detalle de cualquier pieza marca la casilla de regalo y escribe tu mensaje personalizado sin costo.
+            </p>
+          </div>
+          <div class="bg-white/95 rounded-3xl p-6 border border-[#B58A4A]/25 shadow-sm text-center space-y-2">
+            <span class="text-3xl" aria-hidden="true">💎</span>
+            <h3 class="brand-heading text-lg font-bold text-theme-primary">Brillo Hipoalergénico</h3>
+            <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+              Libre de níquel. Te recomendamos evitar contacto directo con perfumes o cremas para conservar su brillo por años.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       6. FOOTER EXCLUSIVO INARA
+       ====================================================================== -->
+  <footer class="bg-white border-t border-theme pt-10 pb-8 text-theme-primary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-theme">
+
+        <div class="md:col-span-5 space-y-4">
+          <div class="logo-frame-inara w-40 h-14 rounded-xl border border-[#B9438B]/20 overflow-hidden px-2">
+            <img
+              src="assets/img/logo-inara.jpeg"
+              alt="INARA Joyería y Accesorios"
+              class="logo-img-inara w-full h-full object-contain"
+            />
+          </div>
+          <p class="text-xs sm:text-sm text-theme-muted leading-relaxed max-w-md">
+            <strong>INARA Joyería y Accesorios</strong>: piezas femeninas en baño de oro 18k y plata 925 pensadas para iluminar tus momentos y convertirse en el regalo perfecto.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-theme-primary">Envíos y Pagos en Perú</h3>
+          <ul class="text-xs sm:text-sm text-theme-muted space-y-1.5">
+            <li>• Delivery en Lima Metropolitana y Callao (24-48h)</li>
+            <li>• Envíos protegidos a provincias vía <strong>Shalom</strong> y <strong>Olva Courier</strong></li>
+            <li id="footer-free-shipping-text">• Envío GRATIS en compras desde S/ 180</li>
+          </ul>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#742384] text-white">Yape</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#00C4B4] text-white">Plin</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200">BCP / Interbank / BBVA</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200">Contraentrega Lima</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-theme-primary">Síguenos y Escríbenos</h3>
+          <div id="footer-socials" class="flex flex-col gap-1.5 text-xs sm:text-sm text-theme-muted"></div>
+          <p id="footer-hours" class="text-[11px] text-theme-muted pt-1"></p>
+        </div>
+      </div>
+
+      <div class="pt-5 text-center sm:text-left text-xs text-theme-muted">
+        <p>© <span id="current-year"></span> INARA Joyería y Accesorios · Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE MÓVIL -->
+  <button
+    id="floating-cart-btn"
+    type="button"
+    class="hidden fixed bottom-4 right-4 z-30 btn-brand px-4 py-3 shadow-xl flex items-center gap-2.5 text-xs font-bold md:hidden"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z" />
+    </svg>
+    <span>Ver bolsa (<span id="floating-cart-count">0</span>)</span>
+    <span id="floating-cart-total" class="px-2 py-0.5 rounded-full bg-white/20">S/ 0.00</span>
+  </button>
+
+  <!-- CARRITO LATERAL (DRAWER) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+
+    <aside class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-theme flex items-center justify-between bg-[#FDF9F6]">
+        <div>
+          <h2 id="cart-drawer-title" class="brand-heading text-lg font-bold text-theme-primary">
+            Tu Bolsa INARA
+          </h2>
+          <p class="text-[11px] text-theme-muted">Incluye empaque boutique listo para regalar</p>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Cerrar bolsa" class="p-2 rounded-full hover:bg-black/5 text-theme-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-5 py-3 bg-[#FDF9F6] border-b border-theme">
+        <p id="free-shipping-msg" class="text-xs font-medium text-theme-primary mb-1.5"></p>
+        <div class="w-full h-2 rounded-full bg-black/10 overflow-hidden">
+          <div id="free-shipping-bar" class="h-full rounded-full bg-[#B9438B] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3.5"></div>
+
+      <div id="cart-footer" class="border-t border-theme p-5 bg-white space-y-3">
+        <div id="cart-savings-row" class="hidden items-center justify-between text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700">
+          <span>✨ Ahorro total en descuentos</span>
+          <span id="cart-savings-amount">- S/ 0.00</span>
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-theme-muted font-medium">Subtotal piezas</span>
+          <span id="cart-subtotal" class="text-lg font-bold text-theme-primary">S/ 0.00</span>
+        </div>
+
+        <p class="text-[11px] text-theme-muted">
+          El costo de delivery o agencia Shalom/Olva se calcula en el siguiente paso.
+        </p>
+
+        <button
+          id="open-checkout-btn"
+          type="button"
+          class="btn-brand w-full py-3.5 text-sm font-bold shadow-md disabled:opacity-45 disabled:cursor-not-allowed"
+        >
+          Realizar Pedido
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL DETALLE DE JOYA -->
+  <div id="product-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-[2px]" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-[#B58A4A]/25">
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Cerrar detalle"
+        class="sticky top-3 float-right mr-3 mt-3 z-10 w-9 h-9 rounded-full bg-white/95 shadow-md flex items-center justify-center text-theme-primary hover:scale-105 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="product-modal-body" class="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE PEDIDO RÁPIDO (ESTILO EASYSELL / PERÚ) -->
+  <div id="checkout-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-[2px]" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal-card relative w-full max-w-2xl max-h-[94vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-[#B58A4A]/25">
+      <div class="sticky top-0 z-10 bg-[#FDF9F6] px-5 py-4 border-b border-theme flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#B9438B]">
+            COMPRA SEGURA · PERÚ
+          </span>
+          <h2 id="checkout-title" class="brand-heading text-xl font-bold text-theme-primary">
+            Finalizar Pedido Rápido
+          </h2>
+        </div>
+        <button id="checkout-close-btn" type="button" aria-label="Cerrar formulario" class="p-2 rounded-full hover:bg-black/5 text-theme-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="p-5 sm:p-6 space-y-5" novalidate>
+        <div class="rounded-2xl bg-[#FDF9F6] p-4 border border-theme">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-theme-primary">Resumen de tu bolsa</span>
+            <span id="checkout-items-count" class="text-xs font-semibold text-[#B9438B]"></span>
+          </div>
+          <div id="checkout-items-preview" class="space-y-1.5 text-xs text-theme-muted max-h-32 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="customer-name" class="block text-xs font-semibold text-theme-primary mb-1">Nombre completo *</label>
+            <input id="customer-name" name="nombre" type="text" required placeholder="Ej. Camila Paredes" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[#B9438B]" />
+          </div>
+
+          <div>
+            <label for="customer-phone" class="block text-xs font-semibold text-theme-primary mb-1">Celular / WhatsApp *</label>
+            <input id="customer-phone" name="celular" type="tel" required inputmode="numeric" placeholder="Ej. 987 654 321" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[#B9438B]" />
+          </div>
+
+          <div>
+            <label for="customer-department" class="block text-xs font-semibold text-theme-primary mb-1">Departamento *</label>
+            <select id="customer-department" name="departamento" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme bg-white focus:outline-none focus:ring-2 focus:ring-[#B9438B]"></select>
+          </div>
+
+          <div>
+            <label for="customer-district" class="block text-xs font-semibold text-theme-primary mb-1">Distrito / Ciudad *</label>
+            <input id="customer-district" name="distrito" type="text" required placeholder="Ej. Surco / Cusco" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[#B9438B]" />
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold text-theme-primary mb-2">Tipo de entrega *</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-xl border border-theme hover:border-[#B9438B] transition has-[:checked]:border-[#B9438B] has-[:checked]:bg-[#F5E9F0]/60">
+              <input type="radio" name="tipo_entrega" value="delivery" checked class="mt-0.5 accent-[#B9438B]" />
+              <div>
+                <span class="block text-xs sm:text-sm font-bold text-theme-primary">Delivery a domicilio</span>
+                <span id="delivery-rate-hint" class="block text-[11px] text-theme-muted">Entrega directa en tu puerta</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-xl border border-theme hover:border-[#B9438B] transition has-[:checked]:border-[#B9438B] has-[:checked]:bg-[#F5E9F0]/60">
+              <input type="radio" name="tipo_entrega" value="agencia" class="mt-0.5 accent-[#B9438B]" />
+              <div>
+                <span class="block text-xs sm:text-sm font-bold text-theme-primary">Agencia Shalom / Olva</span>
+                <span id="agency-rate-hint" class="block text-[11px] text-theme-muted">Recojo en agencia de tu ciudad</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label id="address-label" for="customer-address" class="block text-xs font-semibold text-theme-primary mb-1">Dirección exacta y referencia *</label>
+          <input id="customer-address" name="direccion" type="text" required placeholder="Av. / Jr. / Calle, número, dpto y referencia..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[#B9438B]" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold text-theme-primary mb-2">Método de pago *</span>
+          <div id="payment-methods-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          <p id="cod-warning" class="hidden mt-2 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+            Para envíos a provincia, el pago se realiza previo al despacho vía Yape, Plin o transferencia.
+          </p>
+        </div>
+
+        <p id="checkout-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+        <div class="rounded-2xl border border-theme bg-[#FDF9F6] p-4 space-y-2 text-sm">
+          <div class="flex justify-between text-theme-muted">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">S/ 0.00</span>
+          </div>
+          <div id="summary-savings-row" class="hidden justify-between text-emerald-700 font-medium">
+            <span>Ahorro en ofertas</span>
+            <span id="summary-savings">- S/ 0.00</span>
+          </div>
+          <div class="flex justify-between text-theme-muted">
+            <span>Envío (<span id="summary-shipping-label">Delivery</span>)</span>
+            <span id="summary-shipping" class="font-semibold">S/ 0.00</span>
+          </div>
+          <div class="pt-2 border-t border-theme flex justify-between items-center text-base font-bold text-theme-primary">
+            <span>Total a pagar</span>
+            <span id="summary-total" class="text-xl">S/ 0.00</span>
+          </div>
+        </div>
+
+        <button id="submit-order-btn" type="submit" class="btn-brand w-full py-3.5 text-sm sm:text-base font-bold flex items-center justify-center gap-2 shadow-lg">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.88.52 3.65 1.43 5.16L2 22l4.98-1.39A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.83 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.32 2.4 1.47.3.15.48.13.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38Z" />
+          </svg>
+          <span>Confirmar pedido por WhatsApp</span>
+        </button>
+
+        <div id="checkout-success-box" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-3 text-xs sm:text-sm text-emerald-900">
+          <p class="font-bold">¡Tu pedido está listo para enviarse!</p>
+          <p>Si WhatsApp no se abrió automáticamente, usa el botón directo o copia el resumen:</p>
+          <div class="flex flex-wrap gap-2">
+            <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition">
+              Abrir WhatsApp ahora
+            </a>
+            <button id="copy-order-btn" type="button" class="px-4 py-2 rounded-full bg-white border border-emerald-300 font-semibold text-emerald-800 hover:bg-emerald-100 transition">
+              Copiar resumen
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full bg-[#5E433A] text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#F4B6C9]"></span>
+      <span id="toast-message">Joya agregada a tu bolsa</span>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on('init', (user) => {
+        if (!user) {
+          window.netlifyIdentity.on('login', () => {
+            document.location.href = 'admin/';
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
