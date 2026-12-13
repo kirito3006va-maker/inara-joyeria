@@ -16,24 +16,13 @@
   "anuncios": [
     "INARA Joyería y Accesorios · Baño de oro 18k y plata 925 hipoalergénica",
     "Todas tus joyas incluyen cajita de regalo y tarjeta con dedicatoria gratis",
-    "Envíos a todo el Perú · Lima y Provincias vía Shalom u Olva Courier",
-    "Envío GRATIS en pedidos desde S/ 180 · Paga con Yape, Plin o Contraentrega"
+    "Tienda en Huacho · Envíos a todo el Perú exclusivamente vía Agencia Shalom",
+    "Paga con Yape, Plin, Transferencia o Contraentrega (Solo Huacho)"
   ],
   "envios": {
-    "monto_envio_gratis": 180,
     "costo_empaque_regalo": 0,
-    "tarifas": {
-      "delivery_lima": 10,
-      "agencia_lima": 8,
-      "delivery_provincia": 18,
-      "agencia_provincia": 12
-    },
-    "tiempos": {
-      "delivery_lima": "24 a 48 horas hábiles",
-      "agencia_lima": "24 horas hábiles (recojo en agencia)",
-      "delivery_provincia": "2 a 4 días hábiles",
-      "agencia_provincia": "2 a 3 días hábiles vía Shalom / Olva"
-    }
+    "modalidad": "Agencia Shalom",
+    "nota_envio": "Sin recargo de traslado a agencia · Pagas el envío al recoger tu pedido en Shalom"
   },
   "metodos_pago": [
     {
@@ -47,15 +36,15 @@
       "detalle": "Sin comisiones adicionales"
     },
     {
-      "id": "Contraentrega",
-      "nombre": "Contraentrega (Solo Lima Metropolitana y Callao)",
-      "detalle": "Pagas al recibir tu pedido en efectivo o Yape"
+      "id": "Contraentrega (Solo Huacho)",
+      "nombre": "Contraentrega (Solo Huacho)",
+      "detalle": "Pagas al recibir tu pedido únicamente en Huacho"
     }
   ],
   "banner": {
     "etiqueta": "BOUTIQUE DE JOYAS · BRILLO & REGALOS",
     "titulo": "Detalles eternos pensados para brillar",
-    "subtitulo": "Sets exclusivos, baños de oro 18k y plata 925 con empaque listo para regalar y tarjeta dedicatoria sin costo adicional.",
+    "subtitulo": "Sets exclusivos, baños de oro 18k y plata 925 con empaque listo para regalar y tarjeta dedicatoria sin costo adicional. Despachos desde Huacho vía Agencia Shalom.",
     "cta_texto": "Descubrir Joyas y Sets",
     "destacado_texto": "Incluye cajita & dedicatoria"
   }
